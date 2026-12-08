@@ -31,6 +31,8 @@ cv_sparse_row <- function(data,
   set.seed(123)
   shuffled_cols <- sample(ncol(data))
   group_size    <- ceiling(length(shuffled_cols) / K_fold)
+  # drop empty folds (only possible when K_fold is large relative to the data)
+  K_fold <- min(K_fold, ceiling(length(shuffled_cols) / group_size))
 
   # 2) helper that does the exact same inner logic for a single j:
   compute_for_j <- function(j) {
@@ -166,6 +168,8 @@ cv_sparse_col <- function(data,
     1,
     round(length(shuffled_rows) / K_fold, 0)
   )
+  # drop empty folds (only possible when K_fold is large relative to the data)
+  K_fold <- min(K_fold, ceiling(length(shuffled_rows) / group_size))
 
   # 2) helper: compute the error for a single fold k
   compute_fold <- function(k) {
