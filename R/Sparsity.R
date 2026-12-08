@@ -16,6 +16,18 @@ cv_sparse_row <- function(data,
                           sparse_tuning_type) {
 
   # 1) pre‐compute things that don't depend on j:
+  # Folds use a fixed internal seed for reproducibility; the user's random
+  # number generator state is restored on exit.
+  old_seed <- if (exists(".Random.seed", envir = globalenv(), inherits = FALSE))
+    get(".Random.seed", envir = globalenv(), inherits = FALSE) else NULL
+  on.exit({
+    if (is.null(old_seed)) {
+      if (exists(".Random.seed", envir = globalenv(), inherits = FALSE))
+        rm(".Random.seed", envir = globalenv())
+    } else {
+      assign(".Random.seed", old_seed, envir = globalenv())
+    }
+  }, add = TRUE)
   set.seed(123)
   shuffled_cols <- sample(ncol(data))
   group_size    <- ceiling(length(shuffled_cols) / K_fold)
@@ -135,6 +147,18 @@ cv_sparse_col <- function(data,
                           sparse_tuning_type) {
 
   # 1) prepare fold assignments
+  # Folds use a fixed internal seed for reproducibility; the user's random
+  # number generator state is restored on exit.
+  old_seed <- if (exists(".Random.seed", envir = globalenv(), inherits = FALSE))
+    get(".Random.seed", envir = globalenv(), inherits = FALSE) else NULL
+  on.exit({
+    if (is.null(old_seed)) {
+      if (exists(".Random.seed", envir = globalenv(), inherits = FALSE))
+        rm(".Random.seed", envir = globalenv())
+    } else {
+      assign(".Random.seed", old_seed, envir = globalenv())
+    }
+  }, add = TRUE)
   set.seed(123)
   shuffled_rows <- sample(nrow(data))
   group_size    <- ifelse(
