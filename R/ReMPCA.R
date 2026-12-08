@@ -49,6 +49,8 @@
 #' This is used to adjust for scale differences across variables in the hybrid data object.
 #' @param thresh The convergence threshold in power algorithm.
 #' @param maxit Maximum number of iterations in power algorithm.
+#' @param verbose Logical; if \code{TRUE} (default), progress messages and progress
+#' bars are printed. Set to \code{FALSE} for silent fitting.
 #'
 #' @importFrom utils  txtProgressBar setTxtProgressBar
 #' @importFrom Matrix bdiag
@@ -74,7 +76,8 @@ ReMPCA <- function(hd,
                    sparse_tuning_u = NULL,
                    sparse_tuning_v = NULL,
                    smooth_tuning_u = NULL,
-                   smooth_tuning_v = NULL) {
+                   smooth_tuning_v = NULL,
+                   verbose = TRUE) {
 
   # Check if hd is a hd object
   if (!inherits(hd, "hdClass")) {
@@ -163,9 +166,9 @@ ReMPCA <- function(hd,
   ####### S_alpha for all alphas #######
   S_alpha_list_u <- S_alpha_list_v <- Omegas_v <- list()
   index <- 0
-  cat("Preprocessing ...\n")
+  if (verbose) message("Preprocessing ...")
   n_iter1 <- nrow(smooth_tuning_col)     # The number of alphas
-  pb <- txtProgressBar(min = 0,      # Minimum value of the progress bar
+  if (verbose) pb <- txtProgressBar(min = 0,      # Minimum value of the progress bar
                        max = n_iter1,# Maximum value of the progress bar
                        style = 3,    # Progress bar style
                        width = 50,   # Progress bar width.
@@ -190,7 +193,7 @@ ReMPCA <- function(hd,
     }
     S_alpha_list_v[[index]] <- S_v #as.matrix(bdiag(S_v))
     Omegas_v[[index]] <- Omega_v
-    setTxtProgressBar(pb, index)
+    if (verbose) setTxtProgressBar(pb, index)
   }
 
   # S_alpha for u
@@ -205,7 +208,7 @@ ReMPCA <- function(hd,
       Omegas_u[[alpha_index]] <- get.pen.result$Omega
     }
   }
-  close(pb)
+  if (verbose) close(pb)
 
   # Initializing the lists
   opt_S_v <- opt_S_u <- list()
@@ -220,7 +223,7 @@ ReMPCA <- function(hd,
   ####### ReMPCA Implementation #######
   for (j in 1:num_pcs) {
 
-    cat(sprintf("Computing the %s PC ...\n", ordinal(j)))
+    if (verbose) message(sprintf("Computing the %s PC ...", ordinal(j)))
     if (j == 1) {
       X_temp = X
     } else{
@@ -256,7 +259,8 @@ ReMPCA <- function(hd,
                                         thresh = thresh,
                                         maxit = maxit,
                                         cv.pick = cv.pick,
-                                        smoothness_type = smoothness_type)
+                                        smoothness_type = smoothness_type,
+                                        verbose = verbose)
 
     # Optimal parameters
     sparse_result_u[[j]] <- param_result$sparse_tuning_selection_u

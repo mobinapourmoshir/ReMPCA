@@ -22,7 +22,8 @@ ReMPCA(
   sparse_tuning_u = NULL,
   sparse_tuning_v = NULL,
   smooth_tuning_u = NULL,
-  smooth_tuning_v = NULL
+  smooth_tuning_v = NULL,
+  verbose = TRUE
 )
 }
 \arguments{
@@ -92,6 +93,9 @@ If set to \code{NULL}, the function will default to using the \code{Sparsity_par
 
 \item{smooth_tuning_v}{Optional. A list of length \code{p} (number of variables), where the \code{i}-th element is either a numeric value or a vector specifying candidate smoothing parameters for the \code{i}-th variable.
 If set to \code{NULL}, the function will default to using the \code{Smoothing_parameter_col} attribute from the input object of class \code{hdClass}.}
+
+\item{verbose}{Logical; if \code{TRUE} (default), progress messages and progress
+bars are printed. Set to \code{FALSE} for silent fitting.}
 }
 \value{
 ReconstructedData, PCFunctions, PCScores, OptimalAlphaV, OptimalAlphaU, OptimalGammaV, OptimalGammaU, GCVResultsV, GCVResultsU, CVResultsV, CVResultsU, VarianceExplained, variable_types
