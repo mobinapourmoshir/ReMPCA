@@ -7,3 +7,5 @@
 ^README\.Rmd$
 ^README_files$
 ^LICENSE\.md$
+^cran-comments\.md$
+^CRAN-SUBMISSION$
