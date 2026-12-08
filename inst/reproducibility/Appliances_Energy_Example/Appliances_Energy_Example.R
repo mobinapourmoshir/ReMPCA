@@ -19,6 +19,7 @@ t_start <- Sys.time()
 ## 1. Load data ---------------------------------------------------------------
 
 load(file.path("data", "energydata.rda"))
+appliance_dat <- energydata  # data object is named `energydata`
 
 indoor_temp_cols <- paste0("T", c(1, 2, 3, 4, 5, 7, 8, 9))
 indoor_hum_cols  <- paste0("RH_", c(1, 2, 3, 4, 5, 7, 8, 9))
