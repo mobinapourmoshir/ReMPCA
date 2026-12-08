@@ -14,6 +14,8 @@ plot_gcv_u <- function(ReMPCA_obj,...) {
   n_pc <- length(GCVlist)
 
   # Setup plotting window
+  oldpar <- par(no.readonly = TRUE)
+  on.exit(par(oldpar))
   par(mfrow = c(1, n_pc), mar = c(4, 4, 2, 1))
 
   for (i in seq_len(n_pc)) {
@@ -158,6 +160,8 @@ plot_cv_u <- function(ReMPCA_obj, show_se = TRUE, ...) {
   opt_gamma <- ReMPCA_obj$OptimalGammaU
   n_pc <- length(CVlist)
 
+  oldpar <- par(no.readonly = TRUE)
+  on.exit(par(oldpar))
   par(mfrow = c(1, n_pc), mar = c(4, 4, 2, 1))
 
   for (i in seq_len(n_pc)) {
@@ -230,6 +234,8 @@ plot_cv_v <- function(ReMPCA_obj, show_se = TRUE, ...) {
   vars_with_plot <- which(rowSums(to_plot) > 0)
   n_plot_vars <- length(vars_with_plot)
 
+  oldpar <- par(no.readonly = TRUE)
+  on.exit(par(oldpar))
   par(mfrow = c(n_plot_vars, n_pc), mar = c(4, 4, 2, 1))
 
   for (j in vars_with_plot) {
@@ -314,6 +320,8 @@ plot_pc_scores <- function(ReMPCA_obj, ...) {
   }
 
   n_pc <- ncol(scores)
+  oldpar <- par(no.readonly = TRUE)
+  on.exit(par(oldpar))
   par(mfrow = c(1, n_pc), mar = c(4, 4, 2, 1))
 
   for (i in seq_len(n_pc)) {
@@ -350,6 +358,8 @@ plot_pc_functions <- function(ReMPCA_obj, ...) {
   n_pc <- length(PCFunctions)
   n_var <- length(variable_types)
 
+  oldpar <- par(no.readonly = TRUE)
+  on.exit(par(oldpar))
   par(mfrow = c(n_var, n_pc), mar = c(3, 3, 2, 1))
 
   for (i in seq_len(n_pc)) {

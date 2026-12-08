@@ -188,7 +188,7 @@ plot.imgClass <- function(x, ...) {
       img <- matrix(data[i, ], nrow = nrow_img)
       img <- matrix(as.numeric(img), nrow = nrow(img))
       image(img, main = paste("Image", i))
-      if(n_imgs>=2 && i<= n_imgs -1){
+      if(interactive() && n_imgs>=2 && i<= n_imgs -1){
         readline(prompt = "Press [Enter] or click to continue...")
       }
     }

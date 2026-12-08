@@ -333,6 +333,8 @@ plot.hdClass <- function(x, ...) {
   ncol_list <- as.numeric(attr(x, "ncol"))
   var_types <- attr(x, "variable_types")
   data <- x$matrix
+  oldpar <- par(no.readonly = TRUE)
+  on.exit(par(oldpar))
   par(mfrow = c(1, n_var))
 
   start_idx <- 1
