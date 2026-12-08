@@ -77,6 +77,7 @@ print.imgClass <- function(x, ...) {
 #'
 #' @param x An object of class 'imgClass'
 #' @param name The name of the element to extract
+#' @return For \code{name = "matrix"}, the underlying data; otherwise an error.
 #' @export
 `$.imgClass` <- function(x, name) {
   if (name == "matrix") {

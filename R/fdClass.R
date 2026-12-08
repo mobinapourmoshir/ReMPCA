@@ -24,6 +24,8 @@
 #' - If `NULL`, the sparsity parameter will be tuned automatically.
 #'
 #'
+#' @return An object of class \code{fdClass}: the data matrix with the grid points and
+#' regularization parameters stored as attributes.
 #' @examples
 #' # Example for Functional Data (fd)
 #' fd_data <- matrix(rnorm(100), nrow = 10, ncol = 10)  # 10 rows, 10 columns

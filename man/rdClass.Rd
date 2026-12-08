@@ -15,6 +15,10 @@ rdClass(data, Sparsity_parameter = 0)
 \item If \code{NULL}, the sparsity parameter will be tuned automatically.
 }}
 }
+\value{
+An object of class \code{rdClass}: the data matrix with the grid points and
+regularization parameters stored as attributes.
+}
 \description{
 The \code{rdClass} class denotes an element of regular data.
 \itemize{

@@ -13,6 +13,8 @@
 #' - For no sparsity, set it to 0.
 #' - If `NULL`, the sparsity parameter will be tuned automatically.
 #'
+#' @return An object of class \code{rdClass}: the data matrix with the grid points and
+#' regularization parameters stored as attributes.
 #' @examples
 #' # Example for Regular Data (rd)
 #' rd_data <- matrix(rnorm(100), nrow = 10, ncol = 10)  # 10 rows, 10 columns

@@ -15,3 +15,7 @@ Logical; TRUE if the object inherits from class 'rdClass', FALSE otherwise.
 \description{
 Check if an object is of class 'rdClass'
 }
+\examples{
+is.rdClass(rdClass(matrix(rnorm(20), 4)))
+is.rdClass(matrix(1:4, 2))
+}

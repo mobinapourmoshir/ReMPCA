@@ -12,6 +12,9 @@ Allows access to the underlying data matrix via \code{rd$matrix}}
 
 \item{name}{The name of the element to extract}
 }
+\value{
+For \code{name = "matrix"}, the underlying data; otherwise an error.
+}
 \description{
 Custom \code{$} operator for rdClass
 Allows access to the underlying data matrix via \code{rd$matrix}

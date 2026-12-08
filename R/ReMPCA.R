@@ -1,4 +1,12 @@
-#' ReMPCA Smooth and Sparse Multivariate Functional Principal Component Analysis
+#' Regularized (Smooth and Sparse) Principal Component Analysis for Hybrid Data
+#'
+#' Fits regularized principal components to a hybrid data object (functional,
+#' image, and non-functional blocks observed on a common set of rows) by a
+#' regularized power algorithm. Smoothness and sparsity can be imposed on the
+#' row direction (scores) and, block by block, on the column direction
+#' (loadings). Smoothing parameters are selected by generalized
+#' cross-validation and sparsity parameters by K-fold cross-validation
+#' whenever more than one candidate value is supplied.
 #'
 #' @param hd An hdClass object.
 #' @param centerhds A logical; if True, it demeans the data before calculating the principal components.
@@ -19,9 +27,9 @@
 #' parameter corresponding to the minimum cross-validation error is chosen. If set to `'1se'`
 #' (the default), the 1-standard-error rule is applied, selecting the most regularized
 #' model whose error is within one standard error of the minimum.
-#' @param parallel Logical; if \code{TRUE}, parallel computation is used to fit models
-#' across different sparsity parameter values. Users must register a parallel backend
-#' beforehand using packages such as \pkg{doParallel}, \pkg{doMC}, or similar.
+#' @param parallel Logical; if \code{TRUE}, the cross-validation fits used to tune the
+#' sparsity parameters are run on a local cluster that is created internally and
+#' stopped before the function returns. Default is \code{FALSE}.
 #' @param tuning_iter Integer specifying the number of iterations to perform during the tuning process for conditional smoothing and sparsity parameters.
 #' @param sparse_tuning_u Optional. Specifies the sparsity level(s) for rows:
 #' \itemize{
@@ -52,11 +60,55 @@
 #' @param verbose Logical; if \code{TRUE} (default), progress messages and progress
 #' bars are printed. Set to \code{FALSE} for silent fitting.
 #'
+#' @references
+#' Pourmoshir, M. and Maadooliat, M. (2026). Regularized principal component
+#' analysis for multivariate two-way hybrid data. \emph{Journal of Data Science},
+#' in press.
+#'
+#' Huang, J. Z., Shen, H. and Buja, A. (2008). Functional principal components
+#' analysis via penalized rank one approximation. \emph{Electronic Journal of
+#' Statistics}, 2, 678--695. \doi{10.1214/08-EJS218}
+#'
+#' Shen, H. and Huang, J. Z. (2008). Sparse principal component analysis via
+#' regularized low rank matrix approximation. \emph{Journal of Multivariate
+#' Analysis}, 99(6), 1015--1034. \doi{10.1016/j.jmva.2007.06.007}
+#'
+#' Huang, J. Z., Shen, H. and Buja, A. (2009). The analysis of two-way functional
+#' data using two-way regularized singular value decompositions. \emph{Journal of
+#' the American Statistical Association}, 104(488), 1609--1620.
+#' \doi{10.1198/jasa.2009.tm08024}
+#'
 #' @importFrom utils  txtProgressBar setTxtProgressBar
 #' @importFrom Matrix bdiag
 #' @importFrom stats var
 #'
-#' @return ReconstructedData, PCFunctions, PCScores, OptimalAlphaV, OptimalAlphaU, OptimalGammaV, OptimalGammaU, GCVResultsV, GCVResultsU, CVResultsV, CVResultsU, VarianceExplained, variable_types
+#' @return A list with components
+#' \describe{
+#'   \item{ReconstructedData}{List (one element per component) of the fitted
+#'     rank-one matrices, on the centered and weighted scale.}
+#'   \item{PCFunctions}{List (one element per component) of lists (one element per
+#'     variable) holding the estimated loadings.}
+#'   \item{PCScores}{Matrix of scores, one column per component.}
+#'   \item{OptimalAlphaV, OptimalAlphaU}{Selected smoothing parameters, per component.}
+#'   \item{OptimalGammaV, OptimalGammaU}{Selected sparsity parameters, per component.}
+#'   \item{GCVResultsV, GCVResultsU}{GCV scores over the candidate smoothing parameters.}
+#'   \item{CVResultsV, CVResultsU}{CV errors over the candidate sparsity parameters.}
+#'   \item{variable_types}{Type of each variable.}
+#'   \item{VarianceExplained}{Proportion of variance explained by each component.}
+#' }
+#'
+#' @examples
+#' set.seed(1)
+#' n <- 40
+#' u <- sin(seq(0, pi, length.out = n))
+#' X1 <- outer(u, cos(seq(0, pi, length.out = 15))) + matrix(rnorm(n * 15, sd = 0.2), n)
+#' X2 <- outer(u, c(1, -1, 0, 0, 0.5)) + matrix(rnorm(n * 5, sd = 0.2), n)
+#' hd <- hdClass(list(fdClass(X1, Smoothing_parameter = c(0.01, 0.1, 1)),
+#'                    rdClass(X2, Sparsity_parameter = 0:2)))
+#' fit <- ReMPCA(hd, num_pcs = 1, nfolds_u = 2, nfolds_v = c(2, 2),
+#'               cv.pick = "min", verbose = FALSE)
+#' fit$OptimalAlphaV
+#' fit$OptimalGammaV
 #' @export
 ################### Smooth and Sparse Multivariate PCA ###################
 ReMPCA <- function(hd,

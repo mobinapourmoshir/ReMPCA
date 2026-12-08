@@ -116,6 +116,7 @@ print.hdClass <- function(x, ...) {
 #'
 #' @param x An object of class 'hdClass'
 #' @param name The field to extract
+#' @return For \code{name = "matrix"}, the underlying data; otherwise an error.
 #' @export
 `$.hdClass` <- function(x, name) {
   if (name == "matrix") {

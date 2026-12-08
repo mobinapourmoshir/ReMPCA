@@ -26,6 +26,10 @@ If \code{NULL}, grid points are automatically assigned from 0 to 1.}
 \item If \code{NULL}, the sparsity parameter will be tuned automatically.
 }}
 }
+\value{
+An object of class \code{fdClass}: the data matrix with the grid points and
+regularization parameters stored as attributes.
+}
 \description{
 The \code{fdClass} class represents an element of functional data.
 \itemize{

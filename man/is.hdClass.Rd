@@ -15,3 +15,7 @@ Logical; TRUE if the object inherits from class 'hdClass', FALSE otherwise.
 \description{
 Check if an object is of class 'hdClass'
 }
+\examples{
+is.hdClass(hdClass(list(fdClass(matrix(rnorm(20), 4)), rdClass(matrix(rnorm(8), 4)))))
+is.hdClass(matrix(1:4, 2))
+}

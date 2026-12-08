@@ -33,6 +33,7 @@ print.rdClass <- function(x, ...) {
 #'
 #' @param x An object of class 'rdClass'
 #' @param name The name of the element to extract
+#' @return For \code{name = "matrix"}, the underlying data; otherwise an error.
 #' @export
 `$.rdClass` <- function(x, name) {
   if (name == "matrix") {

@@ -15,3 +15,7 @@ Logical; TRUE if the object inherits from class 'imgClass', FALSE otherwise.
 \description{
 Check if an object is of class 'imgClass'
 }
+\examples{
+is.imgClass(imgClass(list(matrix(rnorm(16), 4), matrix(rnorm(16), 4))))
+is.imgClass(matrix(1:4, 2))
+}
