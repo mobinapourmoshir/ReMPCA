@@ -1,3 +1,10 @@
+## Resubmission
+
+This is a resubmission. In response to the CRAN check:
+
+* Fixed three invalid file URIs in README.md (they now point to
+  data/energydata.rda and to the scripts in inst/reproducibility/).
+
 ## Submission
 
 This is a new submission. The package accompanies the article

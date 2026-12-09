@@ -61,18 +61,18 @@ The data files used for the Bike Sharing analysis are available in the
 - [`bike_hour.rda`](data/bike_hour.rda)
 
 The complete R code used for the analysis is available in the
-[`inst`](inst) folder as
-[`ReMPCA_bike_example.R`](inst/ReMPCA_bike_example.R).
+[`inst/reproducibility`](inst/reproducibility) folder as
+[`Bike-Sharing_Example.R`](inst/reproducibility/Bike-Sharing_Example/Bike-Sharing_Example.R).
 
 ### Appliances Energy Prediction application
 
 The data used for the Appliances Energy Prediction analysis are
 available in the [`data`](data) folder as
-[`energydata_complete.rda`](data/energydata_complete.rda).
+[`energydata.rda`](data/energydata.rda).
 
 The complete R code used for the analysis is available in the
-[`inst`](inst) folder as
-[`ReMPCA_appliances_example.R`](inst/ReMPCA_appliances_example.R).
+[`inst/reproducibility`](inst/reproducibility) folder as
+[`Appliances_Energy_Example.R`](inst/reproducibility/Appliances_Energy_Example/Appliances_Energy_Example.R).
 
 These materials can be used to reproduce the analyses, tables, and
 figures presented in the paper and supplementary material.
