@@ -138,7 +138,7 @@ fit$OptimalGammaV
 \references{
 Pourmoshir, M. and Maadooliat, M. (2026). Regularized principal component
 analysis for multivariate two-way hybrid data. \emph{Journal of Data Science},
-in press.
+in press. \doi{10.48550/arXiv.2612.12075}
 
 Huang, J. Z., Shen, H. and Buja, A. (2008). Functional principal components
 analysis via penalized rank one approximation. \emph{Electronic Journal of

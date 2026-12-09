@@ -350,3 +350,12 @@ plot_gcv_v(ReMPCATest)
 ```
 
 ![](man/figures/README-unnamed-chunk-12-1.png)<!-- -->
+
+## Citation
+
+If you use ReMPCA, please cite the accompanying article (see also
+`citation("ReMPCA")`):
+
+Pourmoshir, M. and Maadooliat, M. (2026). Regularized principal component
+analysis for multivariate two-way hybrid data. *Journal of Data Science*, in
+press. [doi:10.48550/arXiv.2612.12075](https://doi.org/10.48550/arXiv.2612.12075)

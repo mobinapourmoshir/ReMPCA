@@ -13,10 +13,11 @@ Description: Regularized principal component analysis for hybrid data, in
     the loadings and, for two-way data with ordered rows, on the scores.
     Smoothing parameters are selected by generalized cross-validation and
     sparsity levels by K-fold cross-validation. The method is described in
-    Pourmoshir and Maadooliat (2026, Journal of Data Science, in press) and
-    builds on Huang, Shen and Buja (2008) <doi:10.1214/08-EJS218>, Shen and
-    Huang (2008) <doi:10.1016/j.jmva.2007.06.007>, and Huang, Shen and Buja
-    (2009) <doi:10.1198/jasa.2009.tm08024>.
+    Pourmoshir and Maadooliat (2026) <doi:10.48550/arXiv.2612.12075>
+    (Journal of Data Science, in press) and builds on Huang, Shen and Buja
+    (2008) <doi:10.1214/08-EJS218>, Shen and Huang (2008)
+    <doi:10.1016/j.jmva.2007.06.007>, and Huang, Shen and Buja (2009)
+    <doi:10.1198/jasa.2009.tm08024>.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

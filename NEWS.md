@@ -2,7 +2,8 @@
 
 * First CRAN release. Accompanies Pourmoshir and Maadooliat (2026),
   "Regularized Principal Component Analysis for Multivariate Two-way Hybrid
-  Data", Journal of Data Science (in press).
+  Data", Journal of Data Science (in press); `citation("ReMPCA")` returns
+  this article.
 * New argument `verbose` in `ReMPCA()`; progress messages and progress bars
   can be suppressed.
 * Cross-validation folds still use a fixed internal seed, but the user's
